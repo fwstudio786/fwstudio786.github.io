@@ -203,13 +203,8 @@ footer { padding-block: 30px; border-top: 1px solid var(--line); color: var(--mu
 .pricing h1 em { font-style: normal; background: linear-gradient(90deg, var(--ember-2), var(--ember)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pricing .lead { color: var(--muted); max-width: 560px; margin: 18px auto 0; text-wrap: pretty; }
 
-.switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin-top: 34px; padding: 5px; border-radius: 999px; background: rgb(19 12 10 / .85); border: 1px solid rgb(255 255 255 / .1); }
-.switch button { position: relative; z-index: 1; border: 0; background: none; color: var(--muted); font: 600 15px/1 var(--font-body); padding: 13px 26px; border-radius: 999px; cursor: pointer; transition: color .25s; min-width: 150px; }
-.switch button[aria-pressed="true"] { color: #fff; }
-.switch .knob { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: linear-gradient(180deg, var(--ember-2), var(--ember)); box-shadow: 0 6px 20px rgb(255 90 31 / .35); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-.switch[data-region="intl"] .knob { transform: translateX(100%); }
 
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; padding-bottom: clamp(60px, 8vw, 100px); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
 .plan { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 28px 26px; transition: transform .25s, border-color .25s; }
 .plan:hover { transform: translateY(-4px); border-color: rgb(255 120 60 / .45); }
 .plan.hot { border-color: rgb(255 120 60 / .6); background: linear-gradient(180deg, rgb(255 90 31 / .1), var(--panel) 55%); }
@@ -242,6 +237,60 @@ footer { padding-block: 30px; border-top: 1px solid var(--line); color: var(--mu
 .pricing[hidden], #homeView[hidden] { display: none; }
 .view-in { animation: viewin .25s ease both; }
 @keyframes viewin { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- pricing: section headings ---------- */
+.prc-head { text-align: center; margin: clamp(56px, 7vw, 84px) auto 0; max-width: 620px; }
+.prc-head h3 { font: 600 clamp(24px, 3.4vw, 34px)/1.1 var(--font-display); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.prc-head p { color: var(--muted); margin: 12px auto 0; text-wrap: pretty; }
+
+/* ---------- pricing: volume bundle table ---------- */
+.bun-wrap { margin-top: 30px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 22px; }
+.bun-table { width: 100%; min-width: 560px; border-collapse: separate; border-spacing: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.bun-table th, .bun-table td { padding: 16px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.bun-table thead th { font: 600 15px/1.2 var(--font-display); letter-spacing: -.01em; color: var(--fg); background: rgb(255 255 255 / .03); white-space: nowrap; }
+.bun-table thead th:first-child { color: var(--muted); font-weight: 500; }
+.bun-table tbody tr:last-child th, .bun-table tbody tr:last-child td { border-bottom: 0; }
+.bun-pack { display: flex; flex-direction: column; gap: 3px; min-width: 150px; }
+.bun-name { font: 600 17px/1.1 var(--font-display); letter-spacing: -.01em; }
+.bun-reels { color: var(--muted); font-size: 13px; }
+.bun-note { color: var(--muted); font-size: 12px; }
+.bun-note.on { color: var(--ember-2); font-weight: 600; }
+.bun-table td { display: table-cell; }
+.bun-total { display: block; font: 700 20px/1 var(--font-display); letter-spacing: -.02em; }
+.bun-per { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; }
+.bun-save { display: inline-block; margin-top: 7px; font-size: 12px; font-weight: 600; color: var(--ember-2); background: rgb(255 90 31 / .12); padding: 2px 9px; border-radius: 999px; }
+.bun-save.none { color: var(--muted); background: none; padding: 0; font-weight: 400; }
+.bun-best td, .bun-best th { background: linear-gradient(180deg, rgb(255 90 31 / .09), transparent); }
+.bun-fine { color: var(--muted); font-size: 13px; margin: 14px 2px 0; }
+
+/* ---------- pricing: enterprise retainer ---------- */
+.ent { margin-top: clamp(56px, 7vw, 84px); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px 40px; background: linear-gradient(135deg, rgb(255 90 31 / .12), var(--panel) 60%); border: 1px solid rgb(255 120 60 / .38); border-radius: 24px; padding: clamp(26px, 4vw, 40px); }
+.ent-head { grid-column: 1; }
+.ent-head h3 { font: 600 clamp(24px, 3.2vw, 32px)/1.1 var(--font-display); letter-spacing: -.025em; margin: 0; }
+.ent-head p { color: var(--muted); margin: 8px 0 0; }
+.ent-list { grid-column: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: #e3d8d0; font-size: 15px; }
+.ent-list li { display: flex; gap: 10px; }
+.ent-list li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 8px; background: var(--ember); transform: rotate(45deg); }
+.ent-cta { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; }
+.ent-price { font: 700 clamp(22px, 2.6vw, 28px)/1.1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+@media (max-width: 760px) { .ent { grid-template-columns: 1fr; } .ent-cta { grid-column: 1; grid-row: auto; align-items: flex-start; text-align: left; } .ent-cta .btn { width: 100%; justify-content: center; } }
+
+/* ---------- pricing: add-ons ---------- */
+.addons { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.addon { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+.addon-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.addon h4 { font: 600 16px/1.25 var(--font-display); letter-spacing: -.01em; margin: 0; }
+.addon-price { flex: none; font: 700 16px/1 var(--font-display); color: var(--ember-2); }
+.addon p { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+@media (max-width: 760px) { .addons { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; } }
+
+/* ---------- pricing: terms + closing CTA ---------- */
+.terms { margin-top: 26px; list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; max-width: 760px; margin-inline: auto; color: #e3d8d0; font-size: 15px; }
+.terms li { display: flex; gap: 10px; }
+.terms li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 8px; background: var(--ember); transform: rotate(45deg); }
+@media (max-width: 620px) { .terms { grid-template-columns: 1fr; } }
+.prc-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: clamp(48px, 6vw, 72px) auto clamp(60px, 8vw, 100px); }
+.prc-cta .btn { min-width: 200px; justify-content: center; }
 
 /* ---------- fullscreen player ---------- */
 .lb { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; background: rgb(6 3 2 / .92); backdrop-filter: blur(12px); padding: 16px; }
@@ -476,18 +525,31 @@ body.lb-open { overflow: hidden; }
 <main class="pricing" id="pricingView" hidden>
   <header class="top gutter">
     <div class="eyebrow">Pricing</div>
-    <h1>Simple pricing, <em>no surprises</em></h1>
-    <p class="lead">Pick your region to see the rates. Every project starts with a short chat about what you need.</p>
-    <div class="switch" id="switch" data-region="pk" role="group" aria-label="Region">
-      <span class="knob" aria-hidden="true"></span>
-      <button type="button" data-region="pk" aria-pressed="true">Pakistan</button>
-      <button type="button" data-region="intl" aria-pressed="false">International</button>
-    </div>
+    <h1>Edits priced by <em>impact</em></h1>
+    <p class="lead">Pick the level of editing your content needs, then bundle reels monthly to pay less per reel. Every project starts with a short chat about your goals.</p>
   </header>
   <section class="gutter">
     <div class="wrap">
-      <div class="plans" id="plans"></div>
-      <p class="fine" id="fine"></p>
+      <div class="plans" id="tiers"></div>
+
+      <div class="prc-head">
+        <h3>Monthly volume bundles</h3>
+        <p>Commit to more reels each month and your per-reel price drops. Mix any tiers you like inside a pack.</p>
+      </div>
+      <div class="bun-wrap" id="bundles"></div>
+
+      <div class="ent" id="enterprise"></div>
+
+      <div class="prc-head"><h3>Optional add-ons</h3></div>
+      <div class="addons" id="addons"></div>
+
+      <div class="prc-head"><h3>What every project includes</h3></div>
+      <ul class="terms" id="terms"></ul>
+
+      <div class="prc-cta">
+        <a class="btn ember" href="#contact">Start a project</a>
+        <a class="btn ghost" href="#contact">Ask for a custom quote</a>
+      </div>
     </div>
   </section>
 </main>
@@ -572,29 +634,42 @@ const SITE = {
    PRICES. Edit this block to set your prices.
    price: type just the number (for example "3,000"). Leave it empty ("") to show "Let's talk" instead.
    ========================================================= */
-const PRICING = {
-  email: "fwstudio786@gmail.com",         // shown on the page, and where the contact form delivers messages
-  city: "Karachi, Pakistan",
-  pk: {
-    currency: "Rs.",
-    note: "Prices are in Pakistani rupees (PKR).",
-    plans: [
-      { name: "Short-form",  price: "", per: "per reel",      items: ["Up to 60 seconds", "Captions and sound cleanup", "1 round of changes"] },
-      { name: "Long-form",   price: "", per: "per video",     items: ["YouTube or podcast edits", "Color and sound cleanup", "2 rounds of changes"] },
-      { name: "Thumbnail",   price: "", per: "per thumbnail", wide: true, items: ["Bold, clickable design", "Matched to your video and channel", "1 round of changes"] },
-      { name: "Monthly",     price: "", per: "per month",     hot: true, items: ["A set number of reels each month", "Same style across every video", "2 rounds of changes per video"] }
-    ]
+/* All rates in USD. Edit the numbers here to change the pricing page. */
+const RATES = {
+  currency: "$",
+  tiers: [
+    { name: "Essential Edit", price: 20, audience: "Talking-head, podcasts & daily content",
+      items: ["Clean, professional pacing", "Accurate subtitles & captions", "Royalty-free background music", "Basic color & audio cleanup"] },
+    { name: "Dynamic Edit", price: 30, hot: true, audience: "High-retention & educational content",
+      items: ["Everything in Essential, plus:", "Fast-paced retention cutting", "Dynamic text animations", "B-roll & scene overlays", "Punchy sound effects"] },
+    { name: "High-Impact / Motion", price: 50, audience: "Viral content, paid ads & authority",
+      items: ["Everything in Dynamic, plus:", "Custom motion graphics", "Bespoke visual assets", "Advanced transitions", "Multi-layered sound design"] }
+  ],
+  bundles: [
+    { name: "Single",  reels: 1,  note: "Pay as you go",
+      cols: [ { total: 20, per: 20 }, { total: 30, per: 30 }, { total: 50, per: 50 } ] },
+    { name: "Starter", reels: 5,  note: "Save up to 33%",
+      cols: [ { total: 80, per: 16, save: 20 }, { total: 100, per: 20, save: 50 }, { total: 185, per: 37, save: 65 } ] },
+    { name: "Growth",  reels: 10, note: "Save up to 35%",
+      cols: [ { total: 140, per: 14, save: 60 }, { total: 190, per: 19, save: 110 }, { total: 340, per: 34, save: 160 } ] },
+    { name: "Scale",   reels: 20, best: true, note: "Best value — save up to 40%",
+      cols: [ { total: 240, per: 12, save: 160 }, { total: 350, per: 17.5, save: 250 }, { total: 600, per: 30, save: 400 } ] }
+  ],
+  enterprise: {
+    from: "From $500 / month", audience: "30+ reels per month",
+    items: ["A custom mix of tiers built around your content plan", "A dedicated editor who learns your brand", "Priority turnaround on every delivery", "Hybrid packs (e.g. 15 Dynamic + 5 High-Impact for $425) on request"]
   },
-  intl: {
-    currency: "$",
-    note: "Prices are in US dollars (USD).",
-    plans: [
-      { name: "Short-form",  price: "", per: "per reel",      items: ["Up to 60 seconds", "Captions and sound cleanup", "1 round of changes"] },
-      { name: "Long-form",   price: "", per: "per video",     items: ["YouTube or podcast edits", "Color and sound cleanup", "2 rounds of changes"] },
-      { name: "Thumbnail",   price: "", per: "per thumbnail", wide: true, items: ["Bold, clickable design", "Matched to your video and channel", "1 round of changes"] },
-      { name: "Monthly",     price: "", per: "per month",     hot: true, items: ["A set number of reels each month", "Same style across every video", "2 rounds of changes per video"] }
-    ]
-  }
+  addons: [
+    { name: "Done-For-You Scripting & Hooks", price: "+$30 / reel", note: "+$25 / reel inside 5+ bundles" },
+    { name: "Custom Cover / Thumbnail",       price: "+$10 / reel", note: "Free with 20-reel bundles" },
+    { name: "Rush Delivery · 24 hours",        price: "+$15 / reel", note: "Jump straight to the front of the queue" }
+  ],
+  terms: [
+    "Turnaround of 48–72 hours from footage + brief",
+    "2 complimentary revision rounds on every reel",
+    "Delivered as 1080p MP4 through a shared cloud folder",
+    "Source project files available on request"
+  ]
 };
 
 /* ---------- helpers ---------- */
@@ -665,30 +740,62 @@ const navPaint = () => nav.classList.toggle("scrolled", scrollY > 20);
 addEventListener("scroll", navPaint, { passive: true }); navPaint();
 
 
-/* ---------- pricing view + instant page switching (no page load) ---------- */
-const sw = $("#switch"), plansEl = $("#plans");
-function showRegion(region, animate) {
-  const d = PRICING[region];
-  sw.dataset.region = region;
-  sw.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.region === region));
-  // the "best value" plan always sits in the middle of the top row; a plan marked wide gets a full-width row underneath
-  const main = d.plans.filter((p) => !p.wide), wides = d.plans.filter((p) => p.wide);
-  const hot = main.find((p) => p.hot), rest = main.filter((p) => p !== hot);
-  const ordered = hot ? [...rest.slice(0, Math.ceil(rest.length / 2)), hot, ...rest.slice(Math.ceil(rest.length / 2))] : main;
-  plansEl.innerHTML = [...ordered, ...wides].map((p, k) => `
-    <article class="plan${p.hot ? " hot" : ""}${p.wide ? " wide" : ""}" style="--k:${k}">
-      ${p.hot ? '<span class="tag">Best value</span>' : ""}
-      <div class="plan-top"><h2>${esc(p.name)}</h2>
-      <div class="price">${p.price ? esc(d.currency) + " " + esc(p.price) : "Let's talk"}<small>${p.price ? esc(p.per) : "Message us for a quote, " + esc(p.per)}</small></div></div>
-      <ul>${p.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-      <a class="btn ${p.hot ? "ember" : "ghost"}" href="#contact">Start a project</a>
+/* ---------- pricing view (built from RATES above) ---------- */
+(function renderPricing() {
+  const R = RATES, c = R.currency, money = (n) => c + (Number.isInteger(n) ? n : n.toFixed(2));
+
+  // editing tiers
+  $("#tiers").innerHTML = R.tiers.map((t, k) => `
+    <article class="plan${t.hot ? " hot" : ""}" style="--k:${k}">
+      ${t.hot ? '<span class="tag">Most popular</span>' : ""}
+      <div class="plan-top"><h2>${esc(t.name)}</h2>
+      <div class="price">${money(t.price)}<small>per reel · ${esc(t.audience)}</small></div></div>
+      <ul>${t.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+      <a class="btn ${t.hot ? "ember" : "ghost"}" href="#contact">Start a project</a>
     </article>`).join("");
-  $("#fine").textContent = d.note;
-  plansEl.classList.remove("swap"); if (animate) { void plansEl.offsetWidth; plansEl.classList.add("swap"); }
-}
-sw.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showRegion(b.dataset.region, true); });
-let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
-showRegion(tz === "Asia/Karachi" ? "pk" : "intl", false);   // Pakistan time zone sees Pakistan prices first
+
+  // monthly volume bundles (a table: packs × tiers)
+  const head = "<th scope=\"col\">Monthly pack</th>" + R.tiers.map((t) => `<th scope="col">${esc(t.name)}</th>`).join("");
+  const body = R.bundles.map((b) => `
+    <tr${b.best ? ' class="bun-best"' : ""}>
+      <th scope="row" class="bun-pack">
+        <span class="bun-name">${esc(b.name)}</span>
+        <span class="bun-reels">${b.reels} reel${b.reels > 1 ? "s" : ""} / month</span>
+        <span class="bun-note${b.best ? " on" : ""}">${esc(b.note)}</span>
+      </th>
+      ${b.cols.map((col) => `
+        <td>
+          <span class="bun-total">${money(col.total)}</span>
+          <span class="bun-per">${money(col.per)} / reel</span>
+          ${col.save ? `<span class="bun-save">save ${money(col.save)}</span>` : '<span class="bun-save none">—</span>'}
+        </td>`).join("")}
+    </tr>`).join("");
+  $("#bundles").innerHTML = `<table class="bun-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>
+    <p class="bun-fine">Bundle prices are per month and can mix any tiers. Unused reels don't roll over.</p>`;
+
+  // enterprise retainer
+  const e = R.enterprise;
+  $("#enterprise").innerHTML = `
+    <div class="ent-head">
+      <h3>Enterprise retainer</h3>
+      <p>${esc(e.audience)}</p>
+    </div>
+    <ul class="ent-list">${e.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+    <div class="ent-cta">
+      <div class="ent-price">${esc(e.from)}</div>
+      <a class="btn ember" href="#contact">Let's talk</a>
+    </div>`;
+
+  // add-ons
+  $("#addons").innerHTML = R.addons.map((a) => `
+    <div class="addon">
+      <div class="addon-top"><h4>${esc(a.name)}</h4><span class="addon-price">${esc(a.price)}</span></div>
+      <p>${esc(a.note)}</p>
+    </div>`).join("");
+
+  // terms
+  $("#terms").innerHTML = R.terms.map((t) => `<li>${esc(t)}</li>`).join("");
+})();
 
 const homeView = $("#homeView"), priceView = $("#pricingView");
 let view = "home";
